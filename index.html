@@ -5,32 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YouDecide - Praxis für Ergotherapie</title>
   <meta name="description" content="YouDecide - Praxis für Ergotherapie. Ihre Ergotherapiepraxis für ganzheitliche Behandlung und individuelle Förderung.">
+  <meta name="keywords" content="Ergotherapie, Praxis, Handtherapie, Neurologie, Orthopädie, Geriatrie, Schmerztherapie, Therapie">
+  <meta name="author" content="YouDecide - Praxis für Ergotherapie">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YouDecide - Praxis für Ergotherapie">
+  <meta property="og:description" content="Ihre Ergotherapiepraxis für ganzheitliche Behandlung und individuelle Förderung.">
+  <meta property="og:image" content="images/hero.jpg">
+  <meta property="og:locale" content="de_DE">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
   <!-- Navigation -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Hauptnavigation">
     <div class="container nav-container">
-      <a href="#" class="logo">
+      <a href="#" class="logo" aria-label="YouDecide - Startseite">
         <span class="logo-name">YouDecide</span>
         <span class="logo-sub">Praxis für Ergotherapie</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">
         <span></span>
         <span></span>
         <span></span>
       </button>
-      <ul class="nav-links" id="navLinks">
+      <ul class="nav-links" id="navLinks" role="list">
         <li><a href="#home">Start</a></li>
         <li><a href="#about">Über uns</a></li>
         <li><a href="#leistungen">Leistungen</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#kontakt" class="btn btn-nav">Kontakt</a></li>
-        <li><a href="http://82.165.15.107:4200" class="btn btn-login" target="_blank">Login</a></li>
+        <li><a href="https://portal.youdecide.de" class="btn btn-login" target="_blank" rel="noopener noreferrer">Login</a></li>
       </ul>
     </div>
   </nav>
@@ -238,6 +250,7 @@
               </div>
               <div>
                 <strong>Adresse</strong>
+                <!-- TODO: Echte Adresse eintragen -->
                 <p>Musterstraße 12<br>12345 Musterstadt</p>
               </div>
             </div>
@@ -247,7 +260,8 @@
               </div>
               <div>
                 <strong>Telefon</strong>
-                <p>01234 / 567 890</p>
+                <!-- TODO: Echte Telefonnummer eintragen -->
+                <p><a href="tel:+4901234567890" aria-label="Anrufen: 01234 / 567 890">01234 / 567 890</a></p>
               </div>
             </div>
             <div class="contact-item">
@@ -256,7 +270,7 @@
               </div>
               <div>
                 <strong>E-Mail</strong>
-                <p>info@youdecide.de</p>
+                <p><a href="mailto:info@youdecide.de" aria-label="E-Mail senden an info@youdecide.de">info@youdecide.de</a></p>
               </div>
             </div>
             <div class="contact-item">
@@ -271,7 +285,7 @@
           </div>
         </div>
         <div class="contact-form-wrapper" data-aos>
-          <form class="contact-form" id="contactForm">
+          <form class="contact-form" id="contactForm" aria-label="Kontaktformular">
             <h3>Nachricht senden</h3>
             <div class="form-row">
               <div class="form-group">
@@ -310,7 +324,7 @@
   </section>
 
   <!-- Footer -->
-  <footer class="footer">
+  <footer class="footer" role="contentinfo">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">

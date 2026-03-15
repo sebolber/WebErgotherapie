@@ -1,49 +1,66 @@
 # WebErgotherapie
 
-Webauftritt für eine Ergotherapie-Praxis.
+Webauftritt für die Ergotherapie-Praxis **YouDecide**.
 
 ## Über das Projekt
 
-Dieses Projekt enthält die Website einer Ergotherapie-Praxis. Die Website informiert Patientinnen und Patienten über das Leistungsangebot, das Team, die Praxisräume sowie Kontakt- und Terminmöglichkeiten.
+Statische Single-Page-Website für eine Ergotherapie-Praxis. Die Website informiert Patientinnen und Patienten über das Leistungsangebot, das Team sowie Kontakt- und Terminmöglichkeiten.
+
+## Technologie
+
+- HTML5, CSS3 (Grid, Flexbox, Custom Properties)
+- Vanilla JavaScript (ES6+)
+- Google Fonts (Inter, Playfair Display)
+- Keine Build-Tools oder Frameworks erforderlich
 
 ## Geplante Funktionen
 
 - Vorstellung der Praxis und des Teams
-- Übersicht der Therapieangebote (z. B. Handtherapie, Pädiatrie, Neurologie, Orthopädie)
-- Kontaktformular und Anfahrtsbeschreibung
-- Online-Terminanfrage
+- Übersicht der Therapieangebote (Handtherapie, Neurologie, Orthopädie, Geriatrie, Schmerztherapie)
+- Kontaktformular mit E-Mail-Versand
 - Responsive Design für alle Endgeräte
 
 ## Erste Schritte
 
 ### Voraussetzungen
 
-- [Node.js](https://nodejs.org/) (empfohlen: aktuelle LTS-Version)
 - Ein moderner Webbrowser
+- Ein Webserver (z. B. VS Code Live Server, Python `http.server`, oder Apache/Nginx)
 
-### Installation
+### Lokale Entwicklung
 
 ```bash
 git clone https://github.com/sebolber/WebErgotherapie.git
 cd WebErgotherapie
-npm install
 ```
 
-### Entwicklungsserver starten
+Dann `index.html` direkt im Browser öffnen oder einen lokalen Webserver starten:
 
 ```bash
-npm run dev
+# Mit Python
+python3 -m http.server 8000
+
+# Oder mit VS Code Live Server Extension
 ```
 
 ## Projektstruktur
 
 ```
 WebErgotherapie/
-├── README.md
-└── ...
+├── index.html          # Hauptseite (Single-Page)
+├── style.css           # Styling (CSS3)
+├── script.js           # JavaScript-Logik
+├── images/             # Bilder und Grafiken
+└── README.md           # Dokumentation
 ```
 
-Die Struktur wird im Laufe der Entwicklung ergänzt.
+## Deployment
+
+Die Website besteht aus statischen Dateien und kann auf jedem Webserver gehostet werden:
+
+- **GitHub Pages**: Repository-Settings > Pages > Main Branch
+- **Traditionelles Hosting**: Dateien per FTP/SFTP hochladen
+- **Netlify/Vercel**: Repository verbinden, kein Build-Schritt nötig
 
 ## Mitwirken
 

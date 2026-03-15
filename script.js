@@ -16,8 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.getElementById('navLinks');
 
   navToggle.addEventListener('click', () => {
-    navToggle.classList.toggle('active');
+    const isOpen = navToggle.classList.toggle('active');
     navLinks.classList.toggle('active');
+    navToggle.setAttribute('aria-expanded', isOpen);
   });
 
   // Close mobile nav on link click
@@ -25,27 +26,46 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => {
       navToggle.classList.remove('active');
       navLinks.classList.remove('active');
+      navToggle.setAttribute('aria-expanded', 'false');
     });
+  });
+
+  // Close mobile nav on backdrop click
+  document.addEventListener('click', (e) => {
+    if (navLinks.classList.contains('active') &&
+        !navLinks.contains(e.target) &&
+        !navToggle.contains(e.target)) {
+      navToggle.classList.remove('active');
+      navLinks.classList.remove('active');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
   });
 
   // --- Scroll animations (Intersection Observer) ---
-  const observerOptions = {
-    threshold: 0.15,
-    rootMargin: '0px 0px -40px 0px'
-  };
+  if ('IntersectionObserver' in window) {
+    const observerOptions = {
+      threshold: 0.15,
+      rootMargin: '0px 0px -40px 0px'
+    };
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('[data-aos]').forEach(el => {
+      observer.observe(el);
     });
-  }, observerOptions);
-
-  document.querySelectorAll('[data-aos]').forEach(el => {
-    observer.observe(el);
-  });
+  } else {
+    // Fallback: show all elements immediately
+    document.querySelectorAll('[data-aos]').forEach(el => {
+      el.classList.add('visible');
+    });
+  }
 
   // --- Active nav link highlighting ---
   const sections = document.querySelectorAll('section[id]');
@@ -81,15 +101,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const formData = new FormData(form);
     const data = Object.fromEntries(formData);
 
-    // Simple visual feedback
     const btn = form.querySelector('button[type="submit"]');
     const originalText = btn.textContent;
+
+    // Build mailto link as functional fallback
+    const subject = encodeURIComponent(
+      data.subject
+        ? `Kontaktformular: ${data.subject}`
+        : 'Kontaktanfrage über Website'
+    );
+    const body = encodeURIComponent(
+      `Name: ${data.name}\n` +
+      `Telefon: ${data.phone || 'Nicht angegeben'}\n` +
+      `E-Mail: ${data.email}\n\n` +
+      `Nachricht:\n${data.message}`
+    );
+
     btn.textContent = 'Wird gesendet...';
     btn.disabled = true;
 
-    // Simulate sending (replace with actual form handler)
-    setTimeout(() => {
-      btn.textContent = 'Erfolgreich gesendet!';
+    try {
+      // Open mail client with form data
+      window.location.href = `mailto:info@youdecide.de?subject=${subject}&body=${body}`;
+
+      btn.textContent = 'E-Mail-Programm geöffnet!';
       btn.style.background = '#22c55e';
       form.reset();
 
@@ -98,13 +133,24 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.style.background = '';
         btn.disabled = false;
       }, 3000);
-    }, 1000);
+    } catch (error) {
+      btn.textContent = 'Fehler – bitte per E-Mail kontaktieren';
+      btn.style.background = '#ef4444';
+
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 4000);
+    }
   });
 
   // --- Smooth anchor scroll for Safari ---
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', (e) => {
-      const target = document.querySelector(anchor.getAttribute('href'));
+      const href = anchor.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth' });
